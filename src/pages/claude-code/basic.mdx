@@ -34,13 +34,14 @@ export const slashCommands = [
     </div>
     <div class="terminal-body" id="demo-body">
       <TPrompt>write a test for hud.gd.uid</TPrompt>
-      <TLine mt>⚡ Reading hud.gd.uid...</TLine>
-      <TLine color="blue">✎ Creating test_hud_gd_uid.gd</TLine>
-      <TLine>func test_uid_is_unique():</TLine>
-      <TLine indent={2}>var a = HudGd.new()</TLine>
-      <TLine indent={2}>var b = HudGd.new()</TLine>
-      <TLine indent={2}>assert(a.uid != b.uid)</TLine>
-      <TLine color="green">✓ Test created successfully</TLine>
+      <TLine color="tool">Read(hud.gd.uid)</TLine>
+      <TLine color="tree">└ 38 lines</TLine>
+      <TLine color="tool">Write(test_hud_gd_uid.gd)</TLine>
+      <TLine color="tree">└ Added 8 lines</TLine>
+      <TLine color="add">  + func test_uid_is_unique():</TLine>
+      <TLine color="add">  +   var a = HudGd.new()</TLine>
+      <TLine color="add">  +   assert(a.uid != b.uid)</TLine>
+      <TLine color="green">✓ Done</TLine>
       <TPrompt cursor />
     </div>
   </div>

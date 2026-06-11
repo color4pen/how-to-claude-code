@@ -226,6 +226,11 @@ body {
 .t-orange { color: #ffa657; }
 .t-brand { color: #ff6b35; font-weight: bold; }
 .t-accent { border-left: 3px solid #e3b341; padding-left: 10px; }
+.t-tool  { color: #e6edf3; }
+.t-tool::before { content: '• '; color: #ffa657; }
+.t-tree  { color: #484f58; }
+.t-add   { color: #56d364; }
+.t-del   { color: #f85149; }
 
 .t-copyable { position: relative; }
 .t-copy-btn {

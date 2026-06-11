@@ -1,57 +1,64 @@
 ---
 ---
 <script is:inline>
-  const demos = {
+  var demos = {
     test: {
-      title: 'demo — write test',
+      title: 'claude',
       cmd: 'write a test for hud.gd.uid',
       lines: [
-        {c:'out',   t:'⚡ Reading hud.gd.uid...'},
-        {c:'blue',  t:'✎ Creating test_hud_gd_uid.gd'},
-        {c:'out',   t:'func test_uid_is_unique():'},
-        {c:'out',   t:'  var a = HudGd.new()'},
-        {c:'out',   t:'  var b = HudGd.new()'},
-        {c:'out',   t:'  assert(a.uid != b.uid)'},
-        {c:'green', t:'✓ Test created successfully'},
+        {c:'tool', t:'Read(hud.gd.uid)'},
+        {c:'tree', t:'└ 38 lines'},
+        {c:'tool', t:'Write(test_hud_gd_uid.gd)'},
+        {c:'tree', t:'└ Added 8 lines'},
+        {c:'add',  t:'  + func test_uid_is_unique():'},
+        {c:'add',  t:'  +   var a = HudGd.new()'},
+        {c:'add',  t:'  +   var b = HudGd.new()'},
+        {c:'add',  t:'  +   assert(a.uid != b.uid)'},
+        {c:'green',t:'✓ Done'},
       ]
     },
     fix: {
-      title: 'demo — fix bug',
+      title: 'claude',
       cmd: 'fix the null pointer error in player.gd line 88',
       lines: [
-        {c:'out',   t:'⚡ Reading player.gd...'},
-        {c:'red',   t:'✗ Found: player.health accessed before init'},
-        {c:'blue',  t:'✎ Applying fix...'},
-        {c:'out',   t:'  if player == null: return'},
-        {c:'out',   t:'  print(player.health)  # now safe'},
-        {c:'green', t:'✓ Fix applied, running tests...'},
-        {c:'green', t:'✓ All 12 tests passed'},
+        {c:'tool', t:'Read(player.gd)'},
+        {c:'tree', t:'└ 120 lines'},
+        {c:'tool', t:'Edit(player.gd)'},
+        {c:'tree', t:'└ 88: if player == null: return'},
+        {c:'del',  t:'  - print(player.health)'},
+        {c:'add',  t:'  + if player == null: return'},
+        {c:'add',  t:'  + print(player.health)'},
+        {c:'tool', t:'Bash(gdunit4 --run)'},
+        {c:'tree', t:'└ All 12 tests passed'},
+        {c:'green',t:'✓ Done'},
       ]
     },
     refactor: {
-      title: 'demo — refactor',
+      title: 'claude',
       cmd: 'refactor player_controller.gd to use signals',
       lines: [
-        {c:'out',    t:'⚡ Analyzing player_controller.gd...'},
-        {c:'yellow', t:'→ Found 8 direct method calls to refactor'},
-        {c:'blue',   t:'✎ Adding signal declarations...'},
-        {c:'blue',   t:'✎ Replacing direct calls with emit_signal...'},
-        {c:'out',    t:'  signal health_changed(new_val)'},
-        {c:'out',    t:'  emit_signal("health_changed", health)'},
-        {c:'green',  t:'✓ Refactoring complete (8 changes)'},
+        {c:'tool',  t:'Read(player_controller.gd)'},
+        {c:'tree',  t:'└ 210 lines'},
+        {c:'yellow',t:'→ 8 direct method calls → signals'},
+        {c:'tool',  t:'Edit(player_controller.gd)'},
+        {c:'tree',  t:'└ Added 3 lines, modified 8 lines'},
+        {c:'add',   t:'  + signal health_changed(new_val)'},
+        {c:'del',   t:'  - hud.update_health(health)'},
+        {c:'add',   t:'  + health_changed.emit(health)'},
+        {c:'green', t:'✓ Done (8 changes)'},
       ]
     },
     explain: {
-      title: 'demo — explain',
+      title: 'claude',
       cmd: 'explain how the inventory system works',
       lines: [
-        {c:'out',    t:'⚡ Reading inventory/ directory...'},
-        {c:'yellow', t:'📖 Inventory System Overview:'},
-        {c:'out',    t:'  • InventoryManager: シングルトン'},
-        {c:'out',    t:'  • Item: データクラス（id, name, qty）'},
-        {c:'out',    t:'  • InventoryUI: 表示レイヤー'},
-        {c:'out',    t:'  • add_item(id, qty) でアイテム追加'},
-        {c:'blue',   t:'→ 詳しく聞きたい箇所はありますか？'},
+        {c:'tool', t:'Read(inventory/)'},
+        {c:'tree', t:'└ 4 files, 380 lines'},
+        {c:'out',  t:'InventoryManager — シングルトン'},
+        {c:'out',  t:'Item            — データクラス (id, name, qty)'},
+        {c:'out',  t:'InventoryUI     — 表示レイヤー'},
+        {c:'out',  t:'add_item(id, qty) でアイテム追加'},
+        {c:'green',t:'✓ Done'},
       ]
     }
   };
@@ -74,11 +81,14 @@
         return;
       }
       var line = d.lines[i++];
-      var cls = { out:'t-out', blue:'t-blue', green:'t-green', red:'t-red', yellow:'t-yellow' }[line.c] || 't-out';
+      var cls = {
+        out:'t-out', blue:'t-blue', green:'t-green', red:'t-red',
+        yellow:'t-yellow', tool:'t-tool', tree:'t-tree', add:'t-add', del:'t-del'
+      }[line.c] || 't-out';
       body.innerHTML += '<div class="t-line"><span class="' + cls + '">' + line.t + '</span></div>';
-      setTimeout(next, 320);
+      setTimeout(next, 280);
     }
-    setTimeout(next, 200);
+    setTimeout(next, 150);
   }
 
   window.runDemo = runDemo;
