@@ -1,0 +1,42 @@
+---
+import Sidebar from '../components/Sidebar.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  currentPage: string;
+}
+const { title, currentPage } = Astro.props;
+---
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} — Claude Code ガイド</title>
+  <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+</head>
+<body>
+  <div class="layout">
+    <Sidebar currentPage={currentPage} />
+    <main class="main">
+      <div class="content-header">
+        <h1>Claude Code ガイド</h1>
+        <span class="version-badge">v2.1.170</span>
+      </div>
+      <div class="content-body">
+        <slot />
+      </div>
+    </main>
+  </div>
+  <script is:inline>
+    function copyTermLine(btn) {
+      var text = btn.closest('.t-copyable').querySelector('.t-cmd').textContent;
+      navigator.clipboard.writeText(text).then(function() {
+        btn.textContent = '✓';
+        setTimeout(function() { btn.textContent = 'copy'; }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>

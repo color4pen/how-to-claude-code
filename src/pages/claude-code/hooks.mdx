@@ -1,0 +1,59 @@
+import DocLayout from '../../layouts/DocLayout.astro';
+import TerminalWindow from '../../components/TerminalWindow.astro';
+import TipGrid from '../../components/TipGrid.astro';
+import TLine from '../../components/TLine.astro';
+import TCmd from '../../components/TCmd.astro';
+
+export const hookEvents = [
+  { cmd: 'UserPromptSubmit', desc: 'プロンプト送信時に実行' },
+  { cmd: 'PreToolUse',       desc: 'ツール呼び出し直前に実行' },
+  { cmd: 'PostToolUse',      desc: 'ツール呼び出し直後に実行' },
+  { cmd: 'Stop',             desc: 'Claude が応答を終了したときに実行' },
+];
+
+<DocLayout title="Hooks" currentPage="hooks">
+  <h2 class="section-title">Hooks</h2>
+  <p class="section-sub">フックはツール呼び出しの前後などに自動実行されるシェルコマンドです。<code>.claude/settings.json</code> に定義します。</p>
+
+  <TipGrid title="フックイベント" items={hookEvents} />
+
+  <div class="tip-box" style="margin-top:1rem">
+    <div class="tip-title">設定例 — ファイル編集後に自動フォーマット</div>
+    <TerminalWindow title=".claude/settings.json" minHeight="unset">
+      <TLine raw><span class="t-out">{"{"}</span></TLine>
+      <TLine indent={2} raw><span class="t-blue">"hooks"</span><span class="t-out">: {"{"}</span></TLine>
+      <TLine indent={4} raw><span class="t-blue">"PostToolUse"</span><span class="t-out">: [{"{"}</span></TLine>
+      <TLine indent={6} raw><span class="t-blue">"matcher"</span><span class="t-out">: </span><span class="t-yellow">"Edit|Write"</span><span class="t-out">,</span></TLine>
+      <TLine indent={6} raw><span class="t-blue">"hooks"</span><span class="t-out">: [{"{"} </span><span class="t-blue">"type"</span><span class="t-out">: </span><span class="t-yellow">"command"</span><span class="t-out">, </span><span class="t-blue">"command"</span><span class="t-out">: </span><span class="t-yellow">"npm run format"</span><span class="t-out"> {"}"}]</span></TLine>
+      <TLine indent={4} raw><span class="t-out">{"}"}]</span></TLine>
+      <TLine indent={2} raw><span class="t-out">{"}"}</span></TLine>
+      <TLine raw><span class="t-out">{"}"}</span></TLine>
+    </TerminalWindow>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-title">よくある使い方</div>
+    <div class="tip-grid">
+      <div class="tip-item">
+        <div class="tip-cmd">自動フォーマット</div>
+        <div class="tip-desc">PostToolUse で eslint / prettier を実行</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-cmd">通知</div>
+        <div class="tip-desc">Stop で作業完了を macOS 通知で受け取る</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-cmd">ガード</div>
+        <div class="tip-desc">PreToolUse で危険なコマンドをブロック</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-cmd">ログ</div>
+        <div class="tip-desc">ツール使用履歴をファイルに記録</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <strong>注意：</strong>フックは Claude の応答と非同期に実行されます。重い処理をフックに入れると UX に影響します。
+  </div>
+</DocLayout>

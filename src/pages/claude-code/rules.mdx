@@ -1,0 +1,54 @@
+import DocLayout from '../../layouts/DocLayout.astro';
+import TerminalWindow from '../../components/TerminalWindow.astro';
+import TipGrid from '../../components/TipGrid.astro';
+import TLine from '../../components/TLine.astro';
+import TCmd from '../../components/TCmd.astro';
+
+export const ruleExamples = [
+  { cmd: 'no-any.md',        desc: 'TypeScript の any 型を禁止' },
+  { cmd: 'commit-style.md',  desc: 'コミットメッセージの形式を統一' },
+  { cmd: 'test-required.md', desc: '新機能には必ずテストを要求' },
+  { cmd: 'no-console.md',    desc: 'console.log の残留を禁止' },
+];
+
+<DocLayout title="Rules" currentPage="rules">
+  <h2 class="section-title">Rules</h2>
+  <p class="section-sub">ルールは <code>.claude/rules/</code> に置くプロジェクト固有の制約ファイルです。CLAUDE.md よりも構造化された形で Claude の行動を制約します。</p>
+
+  <div class="step-tag">ファイル構成</div>
+  <TerminalWindow title=".claude/rules/" minHeight="unset">
+    <TLine color="blue">.claude/</TLine>
+    <TLine color="blue">└─ rules/</TLine>
+    <TLine raw><span class="t-out">   ├─ </span><span class="t-green">no-any.md</span></TLine>
+    <TLine raw><span class="t-out">   ├─ </span><span class="t-green">commit-style.md</span></TLine>
+    <TLine raw><span class="t-out">   └─ </span><span class="t-green">test-required.md</span></TLine>
+  </TerminalWindow>
+
+  <div class="tip-box">
+    <div class="tip-title">ルールファイルの例</div>
+    <TerminalWindow title=".claude/rules/no-any.md" minHeight="unset">
+      <TLine color="yellow">---</TLine>
+      <TLine color="yellow">name: no-any</TLine>
+      <TLine color="yellow">description: TypeScript の any 型使用を禁止する</TLine>
+      <TLine color="yellow">---</TLine>
+      <TLine mt>TypeScript コードで `any` 型を使用しないこと。</TLine>
+      <TLine>型が不明な場合は `unknown` を使い、型ガードで絞り込む。</TLine>
+    </TerminalWindow>
+  </div>
+
+  <TipGrid title="ルールの例" items={ruleExamples} />
+
+  <div class="tip-box" style="margin-top:1rem">
+    <div class="tip-title">CLAUDE.md との使い分け</div>
+    <div class="tip-grid">
+      <div class="tip-item">
+        <div class="tip-cmd">CLAUDE.md</div>
+        <div class="tip-desc">スタック・コマンド・アーキテクチャなど全体的なコンテキスト</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-cmd">.claude/rules/</div>
+        <div class="tip-desc">個別の制約を1ファイル1ルールで管理・ON/OFF しやすい</div>
+      </div>
+    </div>
+  </div>
+</DocLayout>

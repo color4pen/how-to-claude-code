@@ -1,0 +1,46 @@
+import DocLayout from '../../layouts/DocLayout.astro';
+import TerminalWindow from '../../components/TerminalWindow.astro';
+import TipGrid from '../../components/TipGrid.astro';
+import TLine from '../../components/TLine.astro';
+import TCmd from '../../components/TCmd.astro';
+import TPrompt from '../../components/TPrompt.astro';
+
+export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const builtinSkills = [
+  { cmd: '/code-review', desc: 'コード変更をレビュー' },
+  { cmd: '/run',         desc: 'アプリを起動して動作確認' },
+  { cmd: '/verify',      desc: 'ビルド・テストで変更を検証' },
+  { cmd: '/simplify',    desc: 'リファクタ・簡略化を提案' },
+  { cmd: '/deep-research', desc: 'Web検索を使った深掘り調査' },
+  { cmd: '/schedule',    desc: 'クラウドエージェントをスケジュール' },
+];
+
+<DocLayout title="Skills" currentPage="skills">
+  <h2 class="section-title">Skills</h2>
+  <p class="section-sub">スキルはプロンプトで <code>/名前</code> と入力して呼び出すカスタムコマンドです。ビルトインスキルのほか、プロジェクト固有のスキルを作成できます。</p>
+
+  <div class="step-tag">呼び出し方</div>
+  <TerminalWindow title="terminal">
+    <TPrompt>code-review</TPrompt>
+    <TLine mt color="blue">⚡ スキル実行中: code-review</TLine>
+    <TLine>  changed files を分析中...</TLine>
+    <TLine color="green">✓ レビュー完了 — 3件の指摘</TLine>
+    <TPrompt cursor />
+  </TerminalWindow>
+
+  <TipGrid title="ビルトインスキル" items={builtinSkills} />
+
+  <div class="tip-box" style="margin-top:1rem">
+    <div class="tip-title">カスタムスキルの作成</div>
+    <TerminalWindow title=".claude/skills/deploy-check.md" minHeight="unset">
+      <TLine color="yellow">---</TLine>
+      <TLine color="yellow">description: デプロイ前チェックリストを実行する</TLine>
+      <TLine color="yellow">---</TLine>
+      <TLine mt>以下の順でデプロイ前チェックを実施してください：</TLine>
+      <TLine indent={2}>1. `npm run build` が通ること</TLine>
+      <TLine indent={2}>2. 環境変数に本番用の値が設定されていること</TLine>
+      <TLine indent={2}>3. マイグレーションが適用済みであること</TLine>
+    </TerminalWindow>
+    <p class="section-sub" style="margin-top:8px; margin-bottom:0">`.claude/skills/` に置いたファイルが自動的にスキルとして認識されます。</p>
+  </div>
+</DocLayout>

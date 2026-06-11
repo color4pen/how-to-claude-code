@@ -1,0 +1,22 @@
+---
+interface TipItem {
+  cmd: string;
+  desc: string;
+}
+interface Props {
+  title: string;
+  items: TipItem[];
+}
+const { title, items } = Astro.props;
+---
+<div class="tip-box">
+  <div class="tip-title">{title}</div>
+  <div class="tip-grid">
+    {items.map(item => (
+      <div class="tip-item">
+        <div class="tip-cmd">{item.cmd}</div>
+        <div class="tip-desc">{item.desc}</div>
+      </div>
+    ))}
+  </div>
+</div>

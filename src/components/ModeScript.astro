@@ -1,0 +1,31 @@
+---
+---
+<script is:inline>
+  var modeData = {
+    auto: {
+      line1: '<span class="t-green">▶▶ auto mode on</span><span class="t-out" style="color:#484f58"> (shift+tab to cycle)</span>',
+      line2: '<span class="t-out">確認なしで全自動実行。ファイル編集・コマンド実行もノンストップで進みます。</span>'
+    },
+    normal: {
+      line1: '<span class="t-yellow">▶▶ normal mode on</span><span class="t-out" style="color:#484f58"> (shift+tab to cycle)</span>',
+      line2: '<span class="t-out">操作ごとに確認を求めます。本番環境や重要なリポジトリでの作業に推奨。</span>'
+    },
+    plan: {
+      line1: '<span class="t-blue">▶▶ plan mode on</span><span class="t-out" style="color:#484f58"> (shift+tab to cycle)</span>',
+      line2: '<span class="t-out">実行はせず、何をするか計画だけを表示します。内容を確認してから実行できます。</span>'
+    }
+  };
+
+  function showMode(id) {
+    ['auto','normal','plan'].forEach(function(m) {
+      document.getElementById('mode-' + m).classList.remove('selected');
+    });
+    document.getElementById('mode-' + id).classList.add('selected');
+    var m = modeData[id];
+    document.getElementById('mode-body').innerHTML =
+      '<div class="t-line">' + m.line1 + '</div>' +
+      '<div class="t-line" style="margin-top:6px">' + m.line2 + '</div>';
+  }
+
+  window.showMode = showMode;
+</script>

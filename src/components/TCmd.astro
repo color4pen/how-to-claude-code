@@ -1,0 +1,10 @@
+---
+interface Props {
+  mt?: boolean;
+}
+const { mt } = Astro.props;
+---
+<div class="t-line t-copyable" style={mt ? 'margin-top:10px' : undefined}>
+  <span class="t-prompt">$ </span><span class="t-cmd"><slot /></span>
+  <button class="t-copy-btn" onclick="copyTermLine(this)" aria-label="コピー">copy</button>
+</div>

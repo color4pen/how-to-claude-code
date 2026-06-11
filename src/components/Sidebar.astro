@@ -1,0 +1,47 @@
+---
+const { currentPage } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const navItems = [
+  { group: 'はじめに', items: [
+    { id: 'install', icon: '⬇', label: 'インストール', href: `${base}/claude-code/install` },
+    { id: 'start',   icon: '▶', label: '起動方法',     href: `${base}/claude-code/start` },
+  ]},
+  { group: '基本操作', items: [
+    { id: 'basic',  icon: '⌨', label: '基本コマンド', href: `${base}/claude-code/basic` },
+    { id: 'modes',  icon: '⚙', label: 'モード切替',   href: `${base}/claude-code/modes` },
+  ]},
+  { group: '活用', items: [
+    { id: 'tips',      icon: '✦', label: '使いこなし', href: `${base}/claude-code/tips` },
+    { id: 'claude-md', icon: '📄', label: 'CLAUDE.md', href: `${base}/claude-code/claude-md` },
+    { id: 'skills',    icon: '⚡', label: 'Skills',  href: `${base}/claude-code/skills` },
+    { id: 'hooks',     icon: '🔗', label: 'Hooks',   href: `${base}/claude-code/hooks` },
+    { id: 'agents',    icon: '◈',  label: 'Agents',  href: `${base}/claude-code/agents` },
+    { id: 'rules',     icon: '◉',  label: 'Rules',   href: `${base}/claude-code/rules` },
+  ]},
+];
+---
+<nav class="sidebar" aria-label="ドキュメントナビゲーション">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-icon">CC</div>
+    <div>
+      <div class="sidebar-logo-text">Claude Code</div>
+      <div class="sidebar-logo-sub">社内ガイド</div>
+    </div>
+  </div>
+
+  {navItems.map(group => (
+    <div class="nav-group">
+      <div class="nav-group-label">{group.group}</div>
+      {group.items.map(item => (
+        <a
+          class={`nav-link${currentPage === item.id ? ' active' : ''}`}
+          href={item.href}
+        >
+          <span class="nav-icon">{item.icon}</span>
+          {item.label}
+        </a>
+      ))}
+    </div>
+  ))}
+</nav>

@@ -1,0 +1,15 @@
+---
+interface Props {
+  cursor?: boolean;
+  mt?: boolean;
+}
+const { cursor, mt } = Astro.props;
+const marginTop = cursor ? '4px' : mt ? '10px' : undefined;
+---
+<div class={`t-line${cursor ? '' : ' t-copyable'}`} style={marginTop ? `margin-top:${marginTop}` : undefined}>
+  <span class="t-prompt">&gt; </span>
+  {cursor
+    ? <span class="t-cursor"></span>
+    : <><span class="t-cmd"><slot /></span><button class="t-copy-btn" onclick="copyTermLine(this)" aria-label="コピー">copy</button></>
+  }
+</div>

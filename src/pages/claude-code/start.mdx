@@ -1,0 +1,33 @@
+import DocLayout from '../../layouts/DocLayout.astro';
+import TerminalWindow from '../../components/TerminalWindow.astro';
+import TipGrid from '../../components/TipGrid.astro';
+import TLine from '../../components/TLine.astro';
+import TCmd from '../../components/TCmd.astro';
+import TPrompt from '../../components/TPrompt.astro';
+
+export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const startupOptions = [
+  { cmd: 'claude', desc: '対話モードで起動' },
+  { cmd: 'claude --permission-mode auto', desc: '確認なしで全自動実行' },
+  { cmd: 'claude "タスク内容"', desc: '直接タスクを渡して実行' },
+  { cmd: 'claude -p "タスク" --output-format json', desc: 'JSON形式で出力（CI向け）' },
+];
+
+<DocLayout title="起動方法" currentPage="start">
+  <h2 class="section-title">起動方法</h2>
+  <p class="section-sub">プロジェクトのディレクトリへ移動して <code>claude</code> と打つだけです。</p>
+
+  <TerminalWindow title="forge — claude --permission-mode auto — 241×55">
+    <TCmd>cd ~/Documents/GitHub/forge</TCmd>
+    <TCmd>claude</TCmd>
+    <TLine mt raw><span class="t-brand">■■ Claude Code</span><span class="t-out"> v2.1.170</span></TLine>
+    <TLine>   Fable 5 with high effort · Claude Max</TLine>
+    <TLine>   ~/Documents/GitHub/forge</TLine>
+    <TLine mt raw><span class="t-yellow">| Fable 5 is here!</span><span class="t-out"> Our newest model for complex, long-running work</span></TLine>
+    <TLine>| Included in your plan limits until Jun 22, then switch to usage credits to continue.</TLine>
+    <TLine mt raw><span class="t-green">▶▶ auto mode on</span><span class="t-out"> (shift+tab to cycle) · ← for agents</span></TLine>
+    <TPrompt cursor />
+  </TerminalWindow>
+
+  <TipGrid title="起動オプション" items={startupOptions} />
+</DocLayout>

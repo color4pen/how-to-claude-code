@@ -1,0 +1,14 @@
+---
+type Color = 'out' | 'green' | 'blue' | 'red' | 'yellow' | 'orange' | 'brand';
+interface Props {
+  color?: Color;
+  mt?: boolean;
+  raw?: boolean;
+  indent?: number;
+}
+const { color = 'out', mt, raw, indent } = Astro.props;
+const style = [mt && 'margin-top:10px', indent && `padding-left:${indent}ch`].filter(Boolean).join(';') || undefined;
+---
+<div class="t-line" style={style}>
+  {raw ? <slot /> : <span class={`t-${color}`}><slot /></span>}
+</div>

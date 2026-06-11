@@ -1,0 +1,86 @@
+---
+---
+<script is:inline>
+  const demos = {
+    test: {
+      title: 'demo — write test',
+      cmd: 'write a test for hud.gd.uid',
+      lines: [
+        {c:'out',   t:'⚡ Reading hud.gd.uid...'},
+        {c:'blue',  t:'✎ Creating test_hud_gd_uid.gd'},
+        {c:'out',   t:'func test_uid_is_unique():'},
+        {c:'out',   t:'  var a = HudGd.new()'},
+        {c:'out',   t:'  var b = HudGd.new()'},
+        {c:'out',   t:'  assert(a.uid != b.uid)'},
+        {c:'green', t:'✓ Test created successfully'},
+      ]
+    },
+    fix: {
+      title: 'demo — fix bug',
+      cmd: 'fix the null pointer error in player.gd line 88',
+      lines: [
+        {c:'out',   t:'⚡ Reading player.gd...'},
+        {c:'red',   t:'✗ Found: player.health accessed before init'},
+        {c:'blue',  t:'✎ Applying fix...'},
+        {c:'out',   t:'  if player == null: return'},
+        {c:'out',   t:'  print(player.health)  # now safe'},
+        {c:'green', t:'✓ Fix applied, running tests...'},
+        {c:'green', t:'✓ All 12 tests passed'},
+      ]
+    },
+    refactor: {
+      title: 'demo — refactor',
+      cmd: 'refactor player_controller.gd to use signals',
+      lines: [
+        {c:'out',    t:'⚡ Analyzing player_controller.gd...'},
+        {c:'yellow', t:'→ Found 8 direct method calls to refactor'},
+        {c:'blue',   t:'✎ Adding signal declarations...'},
+        {c:'blue',   t:'✎ Replacing direct calls with emit_signal...'},
+        {c:'out',    t:'  signal health_changed(new_val)'},
+        {c:'out',    t:'  emit_signal("health_changed", health)'},
+        {c:'green',  t:'✓ Refactoring complete (8 changes)'},
+      ]
+    },
+    explain: {
+      title: 'demo — explain',
+      cmd: 'explain how the inventory system works',
+      lines: [
+        {c:'out',    t:'⚡ Reading inventory/ directory...'},
+        {c:'yellow', t:'📖 Inventory System Overview:'},
+        {c:'out',    t:'  • InventoryManager: シングルトン'},
+        {c:'out',    t:'  • Item: データクラス（id, name, qty）'},
+        {c:'out',    t:'  • InventoryUI: 表示レイヤー'},
+        {c:'out',    t:'  • add_item(id, qty) でアイテム追加'},
+        {c:'blue',   t:'→ 詳しく聞きたい箇所はありますか？'},
+      ]
+    }
+  };
+
+  function runDemo(type) {
+    ['test','fix','refactor','explain'].forEach(function(t) {
+      document.getElementById('demo-btn-' + t).classList.remove('active');
+    });
+    document.getElementById('demo-btn-' + type).classList.add('active');
+
+    var d = demos[type];
+    document.getElementById('demo-title').textContent = d.title;
+    var body = document.getElementById('demo-body');
+    body.innerHTML = '<div class="t-line"><span class="t-prompt">&gt; </span><span class="t-cmd">' + d.cmd + '</span></div>';
+
+    var i = 0;
+    function next() {
+      if (i >= d.lines.length) {
+        body.innerHTML += '<div class="t-line" style="margin-top:4px"><span class="t-prompt">&gt; </span><span class="t-cursor"></span></div>';
+        return;
+      }
+      var line = d.lines[i++];
+      var cls = { out:'t-out', blue:'t-blue', green:'t-green', red:'t-red', yellow:'t-yellow' }[line.c] || 't-out';
+      body.innerHTML += '<div class="t-line"><span class="' + cls + '">' + line.t + '</span></div>';
+      setTimeout(next, 320);
+    }
+    setTimeout(next, 200);
+  }
+
+  window.runDemo = runDemo;
+  runDemo('test');
+</script>

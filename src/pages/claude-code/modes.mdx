@@ -1,0 +1,44 @@
+import DocLayout from '../../layouts/DocLayout.astro';
+import ModeScript from '../../components/ModeScript.astro';
+
+<DocLayout title="モード切替" currentPage="modes">
+  <h2 class="section-title">モード切替</h2>
+  <p class="section-sub"><kbd>Shift</kbd> + <kbd>Tab</kbd> でモードを切り替えます。カードを押してターミナルで確認。</p>
+
+  <div class="mode-grid">
+    <div class="mode-card selected" id="mode-auto" onclick="showMode('auto')">
+      <div class="mode-card-title">🤖 auto モード</div>
+      <div class="mode-card-desc">確認なしで全自動実行。高速に作業を進めたいとき。</div>
+    </div>
+    <div class="mode-card" id="mode-normal" onclick="showMode('normal')">
+      <div class="mode-card-title">✅ normal モード</div>
+      <div class="mode-card-desc">操作のたびに確認を求める。本番環境や初心者向け。</div>
+    </div>
+    <div class="mode-card" id="mode-plan" onclick="showMode('plan')">
+      <div class="mode-card-title">📋 plan モード</div>
+      <div class="mode-card-desc">実行はせず計画だけ提示。内容を事前に確認したいとき。</div>
+    </div>
+  </div>
+
+  <div class="terminal-window">
+    <div class="terminal-bar">
+      <span class="dot dot-red"></span>
+      <span class="dot dot-yellow"></span>
+      <span class="dot dot-green"></span>
+      <span class="terminal-title">terminal</span>
+    </div>
+    <div class="terminal-body" id="mode-body">
+      <div class="t-line">
+        <span class="t-green">▶▶ auto mode on</span>
+        <span class="t-out" style="color:#484f58"> (shift+tab to cycle) · ← for agents</span>
+      </div>
+      <div class="t-line" style="margin-top:4px">
+        <span class="t-out">確認なしで全自動実行。ファイル編集・コマンド実行もノンストップで進みます。</span>
+      </div>
+      <div class="t-line" style="color:#f0883e; margin-top:8px; font-size:12px">
+        high · /effort
+      </div>
+    </div>
+  </div>
+  <ModeScript />
+</DocLayout>

@@ -1,0 +1,39 @@
+import DocLayout from '../../layouts/DocLayout.astro';
+import TerminalWindow from '../../components/TerminalWindow.astro';
+import TipGrid from '../../components/TipGrid.astro';
+import TLine from '../../components/TLine.astro';
+
+export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const claudeMdTips = [
+  { cmd: 'コーディング規約',   desc: '型ルール・命名規則・禁止パターン' },
+  { cmd: 'よく使うコマンド',   desc: 'ビルド・テスト・デプロイ手順' },
+  { cmd: 'アーキテクチャ概要', desc: 'ディレクトリ構成・重要な設計方針' },
+  { cmd: 'レビュー観点',       desc: 'PRで必ずチェックすべき点' },
+];
+
+<DocLayout title="CLAUDE.md" currentPage="claude-md">
+  <h2 class="section-title">CLAUDE.md</h2>
+  <p class="section-sub">プロジェクトルートに置くと毎回自動で読み込まれる設定ファイル。チームのルールを書いておくと全員が同じ前提でClaude Codeを使えます。</p>
+
+  <TerminalWindow title="~/Documents/GitHub/forge/CLAUDE.md">
+    <TLine color="yellow"># CLAUDE.md — forge プロジェクト設定</TLine>
+    <TLine color="yellow" mt>## 言語・スタック</TLine>
+    <TLine>- TypeScript 5.x / Node.js 22</TLine>
+    <TLine>- テストは vitest、カバレッジ 80% 以上を維持</TLine>
+    <TLine>- コメントは日本語で書く</TLine>
+    <TLine color="yellow" mt>## コーディングルール</TLine>
+    <TLine>- any 型は禁止。unknown を使うこと</TLine>
+    <TLine>- 関数は原則 pure function にする</TLine>
+    <TLine>- PR は 400行以内に収める</TLine>
+    <TLine color="yellow" mt>## よく使うコマンド</TLine>
+    <TLine>- ビルド: <span class="t-blue">npm run build</span></TLine>
+    <TLine>- テスト: <span class="t-blue">npm test</span></TLine>
+    <TLine>- lint:  <span class="t-blue">npm run lint</span></TLine>
+  </TerminalWindow>
+
+  <TipGrid title="CLAUDE.md に書くと効果的な内容" items={claudeMdTips} />
+
+  <div class="warn-box">
+    <strong>注意：</strong>機密情報（APIキー・パスワード）はCLAUDE.mdに書かないでください。リポジトリにコミットされます。
+  </div>
+</DocLayout>

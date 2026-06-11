@@ -1,0 +1,54 @@
+import DocLayout from '../../layouts/DocLayout.astro';
+import TerminalWindow from '../../components/TerminalWindow.astro';
+import TipGrid from '../../components/TipGrid.astro';
+import TLine from '../../components/TLine.astro';
+import TPrompt from '../../components/TPrompt.astro';
+
+export const agentTypes = [
+  { cmd: 'claude',         desc: 'デフォルト。汎用タスクに対応' },
+  { cmd: 'Explore',        desc: '高速な読み取り専用検索エージェント' },
+  { cmd: 'Plan',           desc: '実装計画の立案に特化' },
+  { cmd: 'code-reviewer',  desc: 'コードレビューに特化' },
+];
+
+<DocLayout title="Agents" currentPage="agents">
+  <h2 class="section-title">Agents</h2>
+  <p class="section-sub">エージェントは Claude Code が生成するサブプロセスです。独立したタスクを並列実行することで、大規模な作業を効率よく処理できます。</p>
+
+  <div class="step-tag">動作イメージ</div>
+  <TerminalWindow title="terminal — マルチエージェント実行">
+    <TPrompt>src/ 以下の全コンポーネントをレビューして</TPrompt>
+    <TLine mt color="blue">◈ Agent → Button.tsx を調査中</TLine>
+    <TLine color="blue">◈ Agent → Modal.tsx を調査中</TLine>
+    <TLine color="blue">◈ Agent → Form.tsx を調査中</TLine>
+    <TLine mt>  Button.tsx: props の型定義が不完全</TLine>
+    <TLine>  Modal.tsx: アクセシビリティ属性が不足</TLine>
+    <TLine>  Form.tsx: 問題なし</TLine>
+    <TLine color="green" mt>✓ 3ファイルのレビュー完了</TLine>
+    <TPrompt cursor />
+  </TerminalWindow>
+
+  <TipGrid title="エージェントタイプ" items={agentTypes} />
+
+  <div class="tip-box" style="margin-top:1rem">
+    <div class="tip-title">エージェントが有効な場面</div>
+    <div class="tip-grid">
+      <div class="tip-item">
+        <div class="tip-cmd">並列調査</div>
+        <div class="tip-desc">複数ファイル・ディレクトリを同時に探索</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-cmd">大規模レビュー</div>
+        <div class="tip-desc">PR全体を複数の観点から並列チェック</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-cmd">独立タスク分割</div>
+        <div class="tip-desc">依存関係のない作業を同時処理</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-cmd">コンテキスト保護</div>
+        <div class="tip-desc">重い調査をメインコンテキストから分離</div>
+      </div>
+    </div>
+  </div>
+</DocLayout>

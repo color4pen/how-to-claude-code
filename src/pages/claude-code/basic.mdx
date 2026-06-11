@@ -1,0 +1,50 @@
+import DocLayout from '../../layouts/DocLayout.astro';
+import TipGrid from '../../components/TipGrid.astro';
+import TLine from '../../components/TLine.astro';
+import TPrompt from '../../components/TPrompt.astro';
+import BasicDemoScript from '../../components/BasicDemoScript.astro';
+
+export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const slashCommands = [
+  { cmd: '/help',    desc: 'コマンド一覧を表示' },
+  { cmd: '/clear',   desc: '会話コンテキストをリセット' },
+  { cmd: '/doctor',  desc: '環境診断・自動修復' },
+  { cmd: '/compact', desc: 'コンテキストを圧縮' },
+  { cmd: '/status',  desc: '使用量・プラン確認' },
+  { cmd: '/review',  desc: '変更内容をレビュー' },
+];
+
+<DocLayout title="基本コマンド" currentPage="basic">
+  <h2 class="section-title">基本コマンド</h2>
+  <p class="section-sub">日本語でそのまま指示できます。デモボタンを押してイメージを掴んでください。</p>
+
+  <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+    <button class="btn-demo active" id="demo-btn-test" onclick="runDemo('test')">📝 テストを書く</button>
+    <button class="btn-demo" id="demo-btn-fix" onclick="runDemo('fix')">🐛 バグ修正</button>
+    <button class="btn-demo" id="demo-btn-refactor" onclick="runDemo('refactor')">♻ リファクタ</button>
+    <button class="btn-demo" id="demo-btn-explain" onclick="runDemo('explain')">🔍 コード説明</button>
+  </div>
+
+  <div class="terminal-window">
+    <div class="terminal-bar">
+      <span class="dot dot-red"></span>
+      <span class="dot dot-yellow"></span>
+      <span class="dot dot-green"></span>
+      <span class="terminal-title" id="demo-title">demo</span>
+    </div>
+    <div class="terminal-body" id="demo-body">
+      <TPrompt>write a test for hud.gd.uid</TPrompt>
+      <TLine mt>⚡ Reading hud.gd.uid...</TLine>
+      <TLine color="blue">✎ Creating test_hud_gd_uid.gd</TLine>
+      <TLine>func test_uid_is_unique():</TLine>
+      <TLine indent={2}>var a = HudGd.new()</TLine>
+      <TLine indent={2}>var b = HudGd.new()</TLine>
+      <TLine indent={2}>assert(a.uid != b.uid)</TLine>
+      <TLine color="green">✓ Test created successfully</TLine>
+      <TPrompt cursor />
+    </div>
+  </div>
+
+  <TipGrid title="スラッシュコマンド" items={slashCommands} />
+  <BasicDemoScript />
+</DocLayout>

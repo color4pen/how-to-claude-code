@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  minHeight?: string;
+}
+const { title, minHeight } = Astro.props;
+---
+<div class="terminal-window">
+  <div class="terminal-bar">
+    <span class="dot dot-red"></span>
+    <span class="dot dot-yellow"></span>
+    <span class="dot dot-green"></span>
+    <span class="terminal-title">{title}</span>
+  </div>
+  <div class="terminal-body" style={minHeight ? `min-height:${minHeight}` : undefined}>
+    <slot />
+  </div>
+</div>
