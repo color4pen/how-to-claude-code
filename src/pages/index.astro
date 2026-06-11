@@ -1,5 +1,6 @@
 ---
-const to = `${import.meta.env.BASE_URL}claude-code/install/`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const to = `${base}/claude-code/install/`;
 ---
 <!doctype html>
 <html>
